@@ -1,0 +1,12 @@
+{
+  "1": {"id":1,"name":"鸡","level":1,"hp":20,"min_ac":0,"max_ac":0,"min_dc":1,"max_dc":3,"exp":10,"view_range":5,"move_speed":2000,"attack_speed":2500},
+  "2": {"id":2,"name":"鹿","level":3,"hp":30,"min_ac":0,"max_ac":0,"min_dc":2,"max_dc":4,"exp":15,"view_range":5,"move_speed":2000,"attack_speed":2500},
+  "3": {"id":3,"name":"稻草人","level":5,"hp":50,"min_ac":1,"max_ac":3,"min_dc":3,"max_dc":6,"exp":25,"view_range":6,"move_speed":1800,"attack_speed":2200},
+  "4": {"id":4,"name":"钉耙猫","level":7,"hp":80,"min_ac":2,"max_ac":4,"min_dc":4,"max_dc":8,"exp":40,"view_range":6,"move_speed":1800,"attack_speed":2200},
+  "5": {"id":5,"name":"多钩猫","level":9,"hp":100,"min_ac":3,"max_ac":5,"min_dc":5,"max_dc":10,"exp":55,"view_range":6,"move_speed":1800,"attack_speed":2000},
+  "6": {"id":6,"name":"半兽人","level":12,"hp":150,"min_ac":4,"max_ac":8,"min_dc":8,"max_dc":15,"exp":80,"view_range":7,"move_speed":1600,"attack_speed":2000},
+  "7": {"id":7,"name":"沃玛战士","level":20,"hp":300,"min_ac":8,"max_ac":12,"min_dc":15,"max_dc":25,"exp":200,"view_range":7,"move_speed":1500,"attack_speed":1800},
+  "8": {"id":8,"name":"沃玛勇士","level":22,"hp":400,"min_ac":10,"max_ac":15,"min_dc":18,"max_dc":30,"exp":280,"view_range":7,"move_speed":1500,"attack_speed":1800},
+  "9": {"id":9,"name":"沃玛战将","level":25,"hp":500,"min_ac":12,"max_ac":18,"min_dc":22,"max_dc":35,"exp":350,"view_range":8,"move_speed":1400,"attack_speed":1700},
+  "10": {"id":10,"name":"白野猪","level":28,"hp":800,"min_ac":15,"max_ac":22,"min_dc":25,"max_dc":40,"exp":500,"view_range":8,"move_speed":1400,"attack_speed":1600}
+}

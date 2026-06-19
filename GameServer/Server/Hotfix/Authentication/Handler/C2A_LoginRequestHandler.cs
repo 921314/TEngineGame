@@ -12,14 +12,26 @@ public sealed class C2A_LoginRequestHandler : MessageRPC<C2A_LoginRequest, A2C_L
         var scene = session.Scene;
         var result = await AuthenticationHelper.Login(scene, request.UserName, request.Password);
         response.ErrorCode = result.errorCode;
-
-        if (response.ErrorCode == 0)
+        if (response.ErrorCode != 0)
         {
-            session.Send(new G2C_LoginMessage()
-            {
-                Msg = "Hello TEngine"
-            });
+            return;
         }
-        Log.Debug($"Login 当前的服务器是: {scene.SceneConfigId}");
+
+        response.Token = result.token;
+        response.AccountId = result.accountId;
+        response.GateAddress = "127.0.0.1";
+        response.GatePort = 20051;
+
+        var authSession = session.AddComponent<AuthenticationSessionComponent>();
+        authSession.AccountId = result.accountId;
+        authSession.UserName = request.UserName;
+
+        session.Send(new G2C_LoginMessage
+        {
+            Msg = "登录成功",
+            GateAddress = response.GateAddress,
+            GatePort = response.GatePort,
+        });
+        await FTask.CompletedTask;
     }
 }

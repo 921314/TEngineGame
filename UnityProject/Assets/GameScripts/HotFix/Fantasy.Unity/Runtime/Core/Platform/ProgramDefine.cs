@@ -26,6 +26,10 @@ namespace Fantasy
         /// 用来表示是否在运行中
         /// </summary>
         internal static bool IsAppRunning;
+        /// <summary>
+        /// 是否打印网络协议收发日志（Session 层统一输出）。
+        /// </summary>
+        public static bool EnableNetworkMessageLog { get; set; }
 #if FANTASY_NET
         /// <summary>
         /// App程序Id。

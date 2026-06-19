@@ -1,0 +1,30 @@
+syntax = "proto3";
+package Fantasy.Network.Message;
+
+/// 进入游戏（Gate 校验 Token 并建立 Map Roaming）
+message C2G_EnterGameRequest // IRequest,G2C_EnterGameResponse
+{
+	string Token = 1;
+	int64 CharacterId = 2;
+}
+message G2C_EnterGameResponse // IResponse
+{
+	int64 CharacterId = 1;
+	string CharacterName = 2;
+	uint32 MapId = 3;
+	int32 PosX = 4;
+	int32 PosY = 5;
+	uint32 Direction = 6;
+	uint32 Level = 7;
+	uint32 CharClass = 8;
+	uint32 Hp = 9;
+	uint32 MaxHp = 10;
+	uint32 Mp = 11;
+	uint32 MaxMp = 12;
+}
+
+/// 客户端心跳
+message C2G_Heartbeat // IMessage
+{
+	int64 Timestamp = 1;
+}

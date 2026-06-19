@@ -1,0 +1,7 @@
+{
+  "1": {"id":1,"name":"比奇城","file_name":"0","width":50,"height":50,"safe_zone_x":25,"safe_zone_y":25},
+  "2": {"id":2,"name":"沃玛森林","file_name":"1","width":50,"height":50,"safe_zone_x":10,"safe_zone_y":10},
+  "3": {"id":3,"name":"毒蛇山谷","file_name":"2","width":50,"height":50,"safe_zone_x":15,"safe_zone_y":15},
+  "4": {"id":4,"name":"盟重省","file_name":"3","width":50,"height":50,"safe_zone_x":20,"safe_zone_y":20},
+  "5": {"id":5,"name":"祖玛寺庙一层","file_name":"4","width":50,"height":50,"safe_zone_x":5,"safe_zone_y":5}
+}

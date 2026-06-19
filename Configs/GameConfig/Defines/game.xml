@@ -1,0 +1,83 @@
+<module name="">
+    <enum name="MirClass" comment="职业">
+        <var name="Warrior" value="0" comment="战士"/>
+        <var name="Wizard" value="1" comment="法师"/>
+        <var name="Taoist" value="2" comment="道士"/>
+    </enum>
+    <enum name="MirGender" comment="性别">
+        <var name="Male" value="0"/>
+        <var name="Female" value="1"/>
+    </enum>
+    <enum name="MirDirection" comment="方向">
+        <var name="Up" value="0"/>
+        <var name="UpRight" value="1"/>
+        <var name="Right" value="2"/>
+        <var name="DownRight" value="3"/>
+        <var name="Down" value="4"/>
+        <var name="DownLeft" value="5"/>
+        <var name="Left" value="6"/>
+        <var name="UpLeft" value="7"/>
+    </enum>
+    <bean name="MapInfo" comment="地图配置">
+        <var name="id" type="int" comment="地图ID"/>
+        <var name="name" type="string" comment="地图名"/>
+        <var name="file_name" type="string" comment="地图文件名"/>
+        <var name="width" type="int"/>
+        <var name="height" type="int"/>
+        <var name="safe_zone_x" type="int"/>
+        <var name="safe_zone_y" type="int"/>
+    </bean>
+    <bean name="MonsterInfo" comment="怪物配置">
+        <var name="id" type="int"/>
+        <var name="name" type="string"/>
+        <var name="level" type="int"/>
+        <var name="hp" type="int"/>
+        <var name="min_ac" type="int"/>
+        <var name="max_ac" type="int"/>
+        <var name="min_dc" type="int"/>
+        <var name="max_dc" type="int"/>
+        <var name="exp" type="int"/>
+        <var name="view_range" type="int"/>
+        <var name="move_speed" type="int"/>
+        <var name="attack_speed" type="int"/>
+    </bean>
+    <bean name="ItemInfo" comment="物品配置">
+        <var name="id" type="int"/>
+        <var name="name" type="string"/>
+        <var name="type" type="int" comment="物品类型"/>
+        <var name="weight" type="int"/>
+        <var name="price" type="int"/>
+        <var name="stack_size" type="int"/>
+        <var name="min_ac" type="int"/>
+        <var name="max_ac" type="int"/>
+        <var name="min_dc" type="int"/>
+        <var name="max_dc" type="int"/>
+        <var name="min_mc" type="int"/>
+        <var name="max_mc" type="int"/>
+        <var name="min_sc" type="int"/>
+        <var name="max_sc" type="int"/>
+    </bean>
+    <bean name="SkillInfo" comment="技能配置">
+        <var name="id" type="int"/>
+        <var name="name" type="string"/>
+        <var name="class" type="MirClass"/>
+        <var name="level" type="int"/>
+        <var name="mp_cost" type="int"/>
+        <var name="delay" type="int"/>
+        <var name="power" type="int"/>
+        <var name="range" type="int"/>
+    </bean>
+    <bean name="DropInfo" comment="掉落配置">
+        <var name="id" type="int"/>
+        <var name="monster_id" type="int"/>
+        <var name="item_id" type="int"/>
+        <var name="rate" type="int"/>
+        <var name="min_count" type="int"/>
+        <var name="max_count" type="int"/>
+    </bean>
+    <table name="TbMap" value="MapInfo" input="map.json" comment="地图表"/>
+    <table name="TbMonster" value="MonsterInfo" input="monster.json" comment="怪物表"/>
+    <table name="TbItem" value="ItemInfo" input="item.json" comment="物品表"/>
+    <table name="TbSkill" value="SkillInfo" input="skill.json" comment="技能表"/>
+    <table name="TbDrop" value="DropInfo" input="drop.json" comment="掉落表"/>
+</module>

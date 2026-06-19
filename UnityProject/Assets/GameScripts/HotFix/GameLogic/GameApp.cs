@@ -40,6 +40,7 @@ public partial class GameApp
 
         async UniTaskVoid Init()
         {
+            _ = DataCenterSys.Instance;
             await GameClient.Instance.InitAsync(_hotfixAssembly);
             GameModule.UI.ShowUIAsync<LoginUI>();
         }

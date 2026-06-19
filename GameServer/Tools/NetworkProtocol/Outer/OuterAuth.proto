@@ -1,0 +1,43 @@
+syntax = "proto3";
+package Fantasy.Network.Message;
+
+/// 角色摘要信息
+message CharacterInfoData
+{
+	int64 CharacterId = 1;
+	string Name = 2;
+	uint32 CharClass = 3;
+	uint32 Gender = 4;
+	uint32 Level = 5;
+	uint32 MapId = 6;
+}
+
+/// 获取角色列表
+message C2A_CharacterListRequest // IRequest,A2C_CharacterListResponse
+{
+}
+message A2C_CharacterListResponse // IResponse
+{
+	repeated CharacterInfoData Characters = 1;
+}
+
+/// 创建角色
+message C2A_CreateCharacterRequest // IRequest,A2C_CreateCharacterResponse
+{
+	string Name = 1;
+	uint32 CharClass = 2;
+	uint32 Gender = 3;
+}
+message A2C_CreateCharacterResponse // IResponse
+{
+	CharacterInfoData Character = 1;
+}
+
+/// 删除角色
+message C2A_DeleteCharacterRequest // IRequest,A2C_DeleteCharacterResponse
+{
+	int64 CharacterId = 1;
+}
+message A2C_DeleteCharacterResponse // IResponse
+{
+}

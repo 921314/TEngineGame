@@ -5,24 +5,22 @@ namespace System;
 
 public static class AuthenticationHelper
 {
-    /// <summary>
-    /// 登录账号
-    /// </summary>
-    /// <param name="scene"></param>
-    /// <param name="username">用户名</param>
-    /// <param name="password">密码</param>
-    /// <returns></returns>
-    public static async FTask<(uint errorCode, long accountId)> Login(Scene scene, string username, string password)
+    public static async FTask<(uint errorCode, long accountId, string token)> Login(Scene scene, string username, string password)
         => await scene.GetComponent<AuthenticationComponent>().Login(username, password);
 
-    /// <summary>
-    /// 注册新账号
-    /// </summary>
-    /// <param name="scene"></param>
-    /// <param name="username">用户名</param>
-    /// <param name="password">密码</param>
-    /// <param name="source">注册来源</param>
-    /// <returns></returns>
     public static async FTask<uint> Register(Scene scene, string username, string password, string source)
         => await scene.GetComponent<AuthenticationComponent>().Register(username, password, source);
+
+    public static async FTask<List<Character>> GetCharacters(Scene scene, long accountId)
+        => await scene.GetComponent<AuthenticationComponent>().GetCharacters(accountId);
+
+    public static async FTask<(uint errorCode, Character? character)> CreateCharacter(
+        Scene scene, long accountId, string name, byte classType, byte gender)
+        => await scene.GetComponent<AuthenticationComponent>().CreateCharacter(accountId, name, classType, gender);
+
+    public static async FTask<uint> DeleteCharacter(Scene scene, long accountId, long characterId)
+        => await scene.GetComponent<AuthenticationComponent>().DeleteCharacter(accountId, characterId);
+
+    public static async FTask<Character?> GetCharacter(Scene scene, long accountId, long characterId)
+        => await scene.GetComponent<AuthenticationComponent>().GetCharacter(accountId, characterId);
 }

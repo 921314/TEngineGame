@@ -5,6 +5,9 @@ namespace GameLogic
         partial void InitModule()
         {
             RegisterModule(LoginNetMgr.Instance);
+            RegisterModule(CharacterNetMgr.Instance);
+            RegisterModule(MapNetMgr.Instance);
+            RegisterModule(ActorViewController.Instance);
         }
 
         public void RegisterModule(IDataCenterModule module)

@@ -20,5 +20,6 @@
     <None Update="NLog.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="..\Data\Maps\**\*" CopyToOutputDirectory="PreserveNewest" LinkBase="Data\Maps" />
   </ItemGroup>
 </Project>

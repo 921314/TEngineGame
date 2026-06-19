@@ -35,10 +35,15 @@ message C2A_LoginRequest // IRequest,A2C_LoginResponse
 message A2C_LoginResponse // IResponse
 {
 	string Token = 1;
+	string GateAddress = 2;
+	uint32 GatePort = 3;
+	int64 AccountId = 4;
 }
 
-// 测试登录成功直接服务器下发数据
+// 登录成功通知
 message G2C_LoginMessage // IMessage
 {
 	string Msg = 1;
+	string GateAddress = 2;
+	uint32 GatePort = 3;
 }

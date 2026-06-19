@@ -196,6 +196,7 @@ namespace GameLogic
             {
                 Status = ClientConnectWatcherStatus.StatusInit;
                 m_reconnectCount = 0;
+                TryReEnterGame().Forget();
                 return;
             }
             if (m_statusTime + GAME_CLIENT_MSG_TIME_OUT < GameTime.unscaledTime)
@@ -275,6 +276,16 @@ namespace GameLogic
                 Status = ClientConnectWatcherStatus.StatusReconnectAuto;
                 m_client.Reconnect();
             }
+        }
+
+        private async Cysharp.Threading.Tasks.UniTaskVoid TryReEnterGame()
+        {
+            if (GameSessionData.SelectedCharacter == null || string.IsNullOrEmpty(GameSessionData.Token))
+            {
+                return;
+            }
+
+            await CharacterNetMgr.Instance.ConnectGateAndEnterGame(GameSessionData.SelectedCharacter);
         }
     }
 }

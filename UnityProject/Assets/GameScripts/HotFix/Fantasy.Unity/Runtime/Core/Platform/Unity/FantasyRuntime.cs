@@ -454,6 +454,10 @@ namespace Fantasy
         [Tooltip("Number of ping samples for latency calculation")]
         public int maxPingSamples = 4;
 
+        [Header("Debug Settings")]
+        [Tooltip("在 Session 层打印网络协议收发日志")]
+        public bool enableNetworkMessageLog;
+
         [Header("Runtime Settings")]
         [Tooltip("Set this instance as the global Runtime instance for easy static access via Runtime.Scene and Runtime.Session")]
         public bool isRuntimeInstance;
@@ -547,6 +551,7 @@ namespace Fantasy
             }
             
             isStart = true;
+            ProgramDefine.EnableNetworkMessageLog = enableNetworkMessageLog;
             await Runtime.Initialize();
            
             Scene = await Scene.Create();

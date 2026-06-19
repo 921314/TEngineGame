@@ -1,0 +1,22 @@
+{
+  "1": {"id":1,"name":"金创药(小)","type":0,"weight":1,"price":50,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "2": {"id":2,"name":"魔法药(小)","type":0,"weight":1,"price":50,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "3": {"id":3,"name":"木剑","type":1,"weight":5,"price":100,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":2,"max_dc":5,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "4": {"id":4,"name":"布衣(男)","type":2,"weight":3,"price":80,"stack_size":1,"min_ac":0,"max_ac":2,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "5": {"id":5,"name":"布衣(女)","type":2,"weight":3,"price":80,"stack_size":1,"min_ac":0,"max_ac":2,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "6": {"id":6,"name":"乌木剑","type":1,"weight":6,"price":200,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":4,"max_dc":8,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "7": {"id":7,"name":"青铜剑","type":1,"weight":8,"price":500,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":5,"max_dc":10,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "8": {"id":8,"name":"铁剑","type":1,"weight":10,"price":800,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":6,"max_dc":12,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "9": {"id":9,"name":"八荒","type":1,"weight":12,"price":1200,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":8,"max_dc":15,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "10": {"id":10,"name":"半月","type":1,"weight":15,"price":2000,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":10,"max_dc":18,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "11": {"id":11,"name":"海魂","type":1,"weight":8,"price":600,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":2,"max_mc":6,"min_sc":0,"max_sc":0},
+  "12": {"id":12,"name":"偃月","type":1,"weight":10,"price":1000,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":3,"max_mc":8,"min_sc":0,"max_sc":0},
+  "13": {"id":13,"name":"降魔","type":1,"weight":12,"price":1500,"stack_size":1,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":4,"max_mc":10,"min_sc":0,"max_sc":0},
+  "14": {"id":14,"name":"半月道袍","type":2,"weight":5,"price":300,"stack_size":1,"min_ac":0,"max_ac":3,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":1,"max_sc":3},
+  "15": {"id":15,"name":"金创药(中)","type":0,"weight":1,"price":100,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "16": {"id":16,"name":"魔法药(中)","type":0,"weight":1,"price":100,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "17": {"id":17,"name":"金币","type":0,"weight":0,"price":1,"stack_size":50000,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "18": {"id":18,"name":"强效金创药","type":0,"weight":1,"price":200,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "19": {"id":19,"name":"强效魔法药","type":0,"weight":1,"price":200,"stack_size":100,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0},
+  "20": {"id":20,"name":"随机传送卷","type":0,"weight":1,"price":500,"stack_size":10,"min_ac":0,"max_ac":0,"min_dc":0,"max_dc":0,"min_mc":0,"max_mc":0,"min_sc":0,"max_sc":0}
+}

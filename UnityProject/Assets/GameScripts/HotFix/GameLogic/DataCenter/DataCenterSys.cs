@@ -36,13 +36,13 @@ namespace GameLogic
         /// <param name="password">密码</param>
         public async FTask Register(string address, int port, string userName, string password)
         {
+            Log.Info($"[LoginUI] 注册账号: {userName}");
             await GameClient.Instance.ConnectAsync(address, port);
             GameClient.Instance.Status = GameClientStatus.StatusRegister;
-            var response = (A2C_RegisterResponse)await GameClient.Instance.Call(new C2A_RegisterRequest()
-            {
-                UserName = userName,
-                Password = password
-            });
+            using var request = C2A_RegisterRequest.Create();
+            request.UserName = userName;
+            request.Password = password;
+            var response = (A2C_RegisterResponse)await GameClient.Instance.Call(request);
             if (response.ErrorCode != 0)
             {
                 Log.Warning($"Error: {response.ErrorCode}");
@@ -60,22 +60,39 @@ namespace GameLogic
         /// <param name="password">密码</param>
         public async FTask Login(string address, int port, string userName, string password)
         {
+            Log.Info($"[LoginUI] 登录账号: {userName}");
             await GameClient.Instance.ConnectAsync(address, port);
             GameClient.Instance.Status = GameClientStatus.StatusLogin;
-            var response = (A2C_LoginResponse)await GameClient.Instance.Call(new C2A_LoginRequest()
-            {
-                UserName = userName,
-                Password = password,
-                LoginType = 1
-            });
+            using var request = C2A_LoginRequest.Create();
+            request.UserName = userName;
+            request.Password = password;
+            request.LoginType = 1;
+            var response = (A2C_LoginResponse)await GameClient.Instance.Call(request);
 
             if (response.ErrorCode != 0)
             {
                 Log.Warning($"Error: {response.ErrorCode}");
                 return;
             }
+
+            GameSessionData.Token = response.Token;
+            GameSessionData.AccountId = response.AccountId;
+            if (!string.IsNullOrEmpty(response.GateAddress))
+            {
+                GameSessionData.GateAddress = response.GateAddress;
+            }
+
+            if (response.GatePort > 0)
+            {
+                GameSessionData.GatePort = (int)response.GatePort;
+            }
+
+            GameClient.Instance.Status = GameClientStatus.StatusAuth;
+            GameClient.Instance.StartHeartbeat();
             Log.Info("Login Successfully");
             GameEvent.Get<ILoginUI>().OnLoginSuccess();
+            await CharacterNetMgr.Instance.RequestCharacterList();
+            GameModule.UI.ShowUIAsync<SelectCharacterUI>();
         }
 
         #endregion
@@ -106,6 +123,7 @@ namespace GameLogic
         /// </summary>
         public void ClearClientData()
         {
+            GameSessionData.Clear();
             UIModule.Instance.CloseAll();
             for (int i = 0; i < m_dataCenterModuleList.Count; i++)
             {

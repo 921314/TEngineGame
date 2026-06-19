@@ -28,5 +28,11 @@
             "define": "ENABLE_URP"
         }
     ],
-    "noEngineReferences": false
+    "noEngineReferences": false,
+    "defineSymbols": [
+        "FANTASY_UNITY"
+    ],
+    "roslynAnalyzerReferences": [
+        "GUID:f9a5e8c0d4b5a4c48b1c2e3f4a5b6c7d"
+    ]
 }

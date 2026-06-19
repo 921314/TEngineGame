@@ -1,15 +1,78 @@
 syntax = "proto3";
-package Sining.Message;
+package Fantasy.Network.Message;
 
-// 协议分为:
-// ProtoBuf:可以在Outer和Inner文件里使用。
-// MemoryPack:可以在Outer和Inner文件里使用。
+/// Gate 通知 Map 玩家进入
+message G2M_PlayerEnter // IRoamingMessage,MapRoamingType
+{
+	int64 AccountId = 1;
+	int64 CharacterId = 2;
+	string CharacterName = 3;
+	uint32 CharClass = 4;
+	uint32 Gender = 5;
+	uint32 Level = 6;
+	uint32 MapId = 7;
+	int32 PosX = 8;
+	int32 PosY = 9;
+	uint32 Direction = 10;
+	uint32 Hp = 11;
+	uint32 MaxHp = 12;
+	uint32 Mp = 13;
+	uint32 MaxMp = 14;
+}
 
-// 目前工具支持以下几种特殊用法:
-// 在message协议上方添加// Protocol+空格+协议名字
-// 例如: // Protocol ProtoBuf 或 // Protocol MemoryPack
+/// Map 通知 Gate 踢出玩家
+message M2G_KickPlayer // IRoamingMessage,MapRoamingType
+{
+	int64 CharacterId = 1;
+	string Reason = 2;
+}
 
-// 分别代表使用Protobuf序列化或使用MemoryPack序列化
-// 通过添加 // using 导出时添加自定义命名空间
-// 例如: // using System.Runtime // using System.Reflection
+/// Map 同步玩家位置到 Gate（附近聊天）
+message M2G_UpdatePlayerState // IAddressMessage
+{
+	int64 CharacterId = 1;
+	uint32 MapId = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+	uint32 Level = 5;
+	uint32 GroupId = 6;
+	int64 GuildId = 7;
+}
 
+/// Map 同步组队状态到 Gate
+message M2G_SyncGroupState // IAddressMessage
+{
+	uint32 GroupId = 1;
+	int64 LeaderCharacterId = 2;
+	repeated int64 MemberCharacterIds = 3;
+}
+
+/// Map 同步行会状态到 Gate
+message M2G_SyncGuildState // IAddressMessage
+{
+	int64 GuildId = 1;
+	string GuildName = 2;
+	string Notice = 3;
+	repeated int64 MemberCharacterIds = 4;
+}
+
+/// Gate 通知 Map 设置玩家行会
+message G2M_AssignGuild // IAddressMessage
+{
+	int64 CharacterId = 1;
+	int64 GuildId = 2;
+	string GuildName = 3;
+}
+
+/// Map 通知 Gate 玩家下线
+message M2G_PlayerOffline // IAddressMessage
+{
+	int64 CharacterId = 1;
+}
+
+/// Gate 转发 GM 命令到 Map
+message G2M_GmCommand // IAddressMessage
+{
+	int64 CharacterId = 1;
+	string CommandLine = 2;
+}

@@ -19,8 +19,8 @@ namespace GameLogic
 		private UIBindComponent m_bindComponent;
 		private InputField m_inputAccount = null!;
 		private InputField m_inputPassword = null!;
-		private Button m_btnRegister = null!;
 		private Button m_btnLogin = null!;
+		private Button m_btnRegister = null!;
 
 		protected override void ScriptGenerator()
 		{
@@ -32,19 +32,21 @@ namespace GameLogic
 			}
 			m_inputAccount = m_bindComponent.GetComponent<InputField>(0);
 			m_inputPassword = m_bindComponent.GetComponent<InputField>(1);
-			m_btnRegister = m_bindComponent.GetComponent<Button>(2);
-			m_btnLogin = m_bindComponent.GetComponent<Button>(3);
-			m_btnRegister.onClick.AddListener(OnClickRegisterBtn);
+			m_btnLogin = m_bindComponent.GetComponent<Button>(2);
+			m_btnRegister = m_bindComponent.GetComponent<Button>(3);
+			m_btnLogin.onClick.RemoveAllListeners();
 			m_btnLogin.onClick.AddListener(OnClickLoginBtn);
+			m_btnRegister.onClick.RemoveAllListeners();
+			m_btnRegister.onClick.AddListener(OnClickRegisterBtn);
 		}
 
 		#endregion
 
 		#region 事件
 
-		private partial void OnClickRegisterBtn();
-
 		private partial void OnClickLoginBtn();
+
+		private partial void OnClickRegisterBtn();
 
 		#endregion
 	}

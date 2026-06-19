@@ -105,6 +105,7 @@ namespace Fantasy.Network
                 return;
             }
 
+            NetworkMessageLog.LogSend(messageType, rpcId, address);
             Channel.Send(rpcId, address, packInfo.MemoryStream, null, messageType);
         }
 
@@ -123,6 +124,7 @@ namespace Fantasy.Network
 
             using (packInfo)
             {
+                NetworkMessageLog.LogSend(packInfo.MessageType, rpcId, address);
                 Channel.Send(rpcId, address, packInfo.MemoryStream, null, packInfo.MessageType);
             }
         }
@@ -140,6 +142,7 @@ namespace Fantasy.Network
                 return;
             }
 
+            NetworkMessageLog.LogSend(null, rpcId, address);
             Channel.Send(rpcId, address, memoryStream, null, null);
         }
 #endif
@@ -182,6 +185,7 @@ namespace Fantasy.Network
                 return;
             }
             
+            NetworkMessageLog.LogSend(message, messageType, rpcId, address);
             Channel.Send(rpcId, address, null, message, messageType);
         }
         
@@ -198,6 +202,7 @@ namespace Fantasy.Network
                 return;
             }
 
+            NetworkMessageLog.LogSend(message, typeof(T), rpcId, address);
             Channel.Send(rpcId, address, null, message, typeof(T));
         }
         
@@ -229,6 +234,7 @@ namespace Fantasy.Network
             }
 
             LastReceiveTime = TimeHelper.Now;
+            NetworkMessageLog.LogRecv(this, packInfo);
 
             try
             {

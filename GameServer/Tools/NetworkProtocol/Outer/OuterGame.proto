@@ -1,0 +1,265 @@
+syntax = "proto3";
+package Fantasy.Network.Message;
+
+/// 地图对象摘要（AOI 同步）
+message MapObjectData
+{
+	uint32 ObjectId = 1;
+	uint32 ObjectType = 2;
+	string Name = 3;
+	uint32 MapId = 4;
+	int32 PosX = 5;
+	int32 PosY = 6;
+	uint32 Direction = 7;
+	uint32 Level = 8;
+	uint32 Hp = 9;
+	uint32 MaxHp = 10;
+	uint32 MonsterInfoId = 11;
+	uint32 CharClass = 12;
+}
+
+/// 地图信息推送
+message G2C_MapInfo // IRoamingMessage,MapRoamingType
+{
+	uint32 MapId = 1;
+	string MapName = 2;
+	uint32 Width = 3;
+	uint32 Height = 4;
+	string FileName = 5;
+}
+
+/// 玩家自身信息推送
+message G2C_UserInfo // IRoamingMessage,MapRoamingType
+{
+	MapObjectData Self = 1;
+}
+
+/// 对象出现
+message G2C_ObjectAppear // IRoamingMessage,MapRoamingType
+{
+	MapObjectData ObjectData = 1;
+}
+
+/// 对象消失
+message G2C_ObjectRemove // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+}
+
+/// 对象转向
+message G2C_ObjectTurn // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 Direction = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+}
+
+/// 对象行走
+message G2C_ObjectWalk // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 Direction = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+}
+
+/// 对象奔跑
+message G2C_ObjectRun // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 Direction = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+}
+
+/// 对象攻击
+message G2C_ObjectAttack // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 Direction = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+	uint32 SpellId = 5;
+}
+
+/// 受击
+message G2C_ObjectStruck // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 AttackerId = 2;
+	uint32 Direction = 3;
+	uint32 Hp = 4;
+}
+
+/// 对象死亡
+message G2C_ObjectDied // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+	uint32 Direction = 2;
+	int32 PosX = 3;
+	int32 PosY = 4;
+}
+
+/// 物品实例
+message ItemInstanceData
+{
+	int64 UniqueId = 1;
+	uint32 ItemInfoId = 2;
+	uint32 Count = 3;
+	uint32 Slot = 4;
+	uint32 Durability = 5;
+}
+
+/// 背包刷新
+message G2C_InventoryRefresh // IRoamingMessage,MapRoamingType
+{
+	repeated ItemInstanceData Items = 1;
+}
+
+/// 技能信息
+message SkillInfoData
+{
+	uint32 SkillId = 1;
+	uint32 Level = 2;
+}
+
+/// 技能列表推送
+message G2C_SkillList // IRoamingMessage,MapRoamingType
+{
+	repeated SkillInfoData Skills = 1;
+}
+
+/// 聊天消息
+message G2C_Chat // IRoamingMessage,MapRoamingType
+{
+	uint32 ChatType = 1;
+	string Name = 2;
+	string Message = 3;
+}
+
+/// 组队信息
+message GroupMemberData
+{
+	int64 CharacterId = 1;
+	string Name = 2;
+	uint32 Level = 3;
+	uint32 Hp = 4;
+	uint32 MaxHp = 5;
+}
+
+message G2C_GroupUpdate // IRoamingMessage,MapRoamingType
+{
+	uint32 GroupId = 1;
+	int64 LeaderId = 2;
+	repeated GroupMemberData Members = 3;
+}
+
+/// 行会信息
+message G2C_GuildInfo // IRoamingMessage,MapRoamingType
+{
+	int64 GuildId = 1;
+	string GuildName = 2;
+	string Notice = 3;
+	repeated string Members = 4;
+}
+
+// ---- 客户端 → Map（Roaming 自动路由）----
+
+message C2M_Walk // IRoamingMessage,MapRoamingType
+{
+	uint32 Direction = 1;
+}
+
+message C2M_Run // IRoamingMessage,MapRoamingType
+{
+	uint32 Direction = 1;
+}
+
+message C2M_Turn // IRoamingMessage,MapRoamingType
+{
+	uint32 Direction = 1;
+}
+
+message C2M_Attack // IRoamingMessage,MapRoamingType
+{
+	uint32 Direction = 1;
+	uint32 SpellId = 2;
+}
+
+message C2M_PickupItem // IRoamingMessage,MapRoamingType
+{
+	uint32 ObjectId = 1;
+}
+
+message C2M_UseItem // IRoamingMessage,MapRoamingType
+{
+	int64 UniqueId = 1;
+}
+
+message C2M_EquipItem // IRoamingMessage,MapRoamingType
+{
+	int64 UniqueId = 1;
+	uint32 Slot = 2;
+}
+
+message C2M_GroupInvite // IRoamingRequest,M2C_GroupInviteResponse,MapRoamingType
+{
+	int64 TargetCharacterId = 1;
+}
+message M2C_GroupInviteResponse // IRoamingResponse
+{
+	uint32 GroupId = 1;
+}
+
+message C2M_GuildCreate // IRoamingRequest,M2C_GuildCreateResponse,MapRoamingType
+{
+	string GuildName = 1;
+}
+message M2C_GuildCreateResponse // IRoamingResponse
+{
+	int64 GuildId = 1;
+	string GuildName = 2;
+}
+
+// ---- Gate 直接处理 ----
+
+message C2G_Chat // IMessage
+{
+	uint32 ChatType = 1;
+	string Message = 2;
+}
+
+message C2G_GroupInviteRequest // IRequest,G2C_GroupInviteResponse
+{
+	int64 TargetCharacterId = 1;
+}
+message G2C_GroupInviteResponse // IResponse
+{
+	uint32 GroupId = 1;
+}
+
+message C2G_GroupLeaveRequest // IRequest,G2C_GroupLeaveResponse
+{
+}
+message G2C_GroupLeaveResponse // IResponse
+{
+}
+
+message C2G_GuildCreateRequest // IRequest,G2C_GuildCreateResponse
+{
+	string GuildName = 1;
+}
+message G2C_GuildCreateResponse // IResponse
+{
+	int64 GuildId = 1;
+	string GuildName = 2;
+}
+
+message C2G_GuildJoinRequest // IRequest,G2C_GuildJoinResponse
+{
+	int64 GuildId = 1;
+}
+message G2C_GuildJoinResponse // IResponse
+{
+}

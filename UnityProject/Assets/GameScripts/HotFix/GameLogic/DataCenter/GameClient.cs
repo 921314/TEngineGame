@@ -47,13 +47,28 @@ namespace GameLogic
         StatusRegister,
 
         /// <summary>
-        /// AccountLogin成功，进入服务器了
+        /// AccountLogin成功，Auth 已登录
         /// </summary>
-        StatusEnter,
+        StatusAuth,
+
+        /// <summary>
+        /// 已连接 Gate，等待进游戏
+        /// </summary>
+        StatusGate,
+
+        /// <summary>
+        /// 已进入游戏
+        /// </summary>
+        StatusInGame,
     }
 
     public sealed class GameClient : Singleton<GameClient>, IUpdate
     {
+        /// <summary>
+        /// 是否开启 Fantasy Session 层网络协议收发日志。
+        /// </summary>
+        public static bool EnableNetworkMessageLog = true;
+
         private readonly NetworkProtocolType ProtocolType = NetworkProtocolType.KCP;
         private string m_lastAddress = string.Empty;
         private int m_lastPort = 0;
@@ -90,7 +105,7 @@ namespace GameLogic
         /// <summary>
         /// 网络连接是否正常
         /// </summary>
-        public bool IsStatusEnter => Status == GameClientStatus.StatusEnter;
+        public bool IsStatusEnter => Status == GameClientStatus.StatusInGame;
 
         /// <summary>
         /// 最后一次返回的网络错误码
@@ -108,10 +123,14 @@ namespace GameLogic
         /// <param name="assemblies">热更程序集</param>
         public async FTask InitAsync(List<Assembly> assemblies)
         {
+            ProgramDefine.EnableNetworkMessageLog = EnableNetworkMessageLog;
+            await Fantasy.Platform.Unity.Entry.Initialize();
+
             // ⚠️ 重要: 手动加载程序集必须手动触发 Fantasy 注册
             // RuntimeInitializeOnLoadMethod 只在 Unity 启动时自动执行一次
             // 手动加载的 DLL 不会触发 RuntimeInitializeOnLoadMethod
             // 调用 Assembly.EnsureLoaded() 来触发该程序集中的 Fantasy 框架注册
+            typeof(Scene).Assembly.EnsureLoaded();
             if (assemblies != null && assemblies.Count > 0)
             {
                 foreach (var assembly in assemblies)
@@ -119,7 +138,6 @@ namespace GameLogic
                     assembly.EnsureLoaded();
                 }
             }
-            await Fantasy.Platform.Unity.Entry.Initialize();
             Scene = await Fantasy.Platform.Unity.Entry.CreateScene();
             Log.Info("Fantasy 初始化完成!");
         }
@@ -133,7 +151,8 @@ namespace GameLogic
         public void Connect(string address, int port, bool reconnect = false)
         {
             if (Status == GameClientStatus.StatusConnected || Status == GameClientStatus.StatusLogin ||
-                Status == GameClientStatus.StatusEnter)
+                Status == GameClientStatus.StatusRegister || Status == GameClientStatus.StatusAuth ||
+                Status == GameClientStatus.StatusGate || Status == GameClientStatus.StatusInGame)
             {
                 return;
             }
@@ -170,7 +189,13 @@ namespace GameLogic
             }
 
             if (Status == GameClientStatus.StatusConnected || Status == GameClientStatus.StatusLogin ||
-                Status == GameClientStatus.StatusEnter)
+                Status == GameClientStatus.StatusRegister || Status == GameClientStatus.StatusAuth ||
+                Status == GameClientStatus.StatusGate || Status == GameClientStatus.StatusInGame)
+            {
+                return true;
+            }
+
+            if (Scene.Session != null && !Scene.Session.IsDisposed)
             {
                 return true;
             }
@@ -306,7 +331,18 @@ namespace GameLogic
             {
                 canSend = protocolCode == OuterOpcode.C2A_RegisterRequest;
             }
-            if (Status == GameClientStatus.StatusEnter)
+            if (Status == GameClientStatus.StatusAuth)
+            {
+                canSend = protocolCode == OuterOpcode.C2A_CharacterListRequest
+                    || protocolCode == OuterOpcode.C2A_CreateCharacterRequest
+                    || protocolCode == OuterOpcode.C2A_DeleteCharacterRequest;
+            }
+            if (Status == GameClientStatus.StatusGate)
+            {
+                canSend = protocolCode == OuterOpcode.C2G_EnterGameRequest
+                    || protocolCode == OuterOpcode.C2G_Heartbeat;
+            }
+            if (Status == GameClientStatus.StatusInGame)
             {
                 canSend = true;
             }
@@ -339,7 +375,7 @@ namespace GameLogic
                 return;
             }
 
-            if (IsStatusCanSendMsg(rpcID))
+            if (IsStatusCanSendMsg(message.OpCode()))
             {
                 Scene.Session.Send(message, rpcID, routeID);
             }
@@ -361,8 +397,7 @@ namespace GameLogic
 
             if (IsStatusCanSendMsg(request.OpCode()))
             {
-                var requestCallback = await Scene.Session.Call(request, routeId);
-                return requestCallback;
+                return await Scene.Session.Call(request, routeId);
             }
 
             return null;

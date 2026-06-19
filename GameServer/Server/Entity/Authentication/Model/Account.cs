@@ -15,6 +15,11 @@ public class Account : Entity
     public string Password { get; set; }
 
     /// <summary>
+    /// 密码哈希（salt:hash）
+    /// </summary>
+    public string PasswordHash { get; set; } = string.Empty;
+
+    /// <summary>
     /// 账号创建时间
     /// </summary>
     public long CreateTime { get; set; }

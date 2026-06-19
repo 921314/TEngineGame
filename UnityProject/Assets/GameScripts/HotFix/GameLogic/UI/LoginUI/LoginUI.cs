@@ -19,13 +19,14 @@ namespace GameLogic
 
 		#region 事件
 
-		private void OnLoginSuccess()
-		{
-			Close();
-		}
+        private void OnLoginSuccess()
+        {
+            Close();
+        }
 
 		private partial void OnClickRegisterBtn()
 		{
+			Debug.Log("OnClickRegisterBtn");
 			DataCenterSys.Instance.Register("127.0.0.1", 20001, m_inputAccount.text, m_inputPassword.text).Coroutine();
 		}
 
